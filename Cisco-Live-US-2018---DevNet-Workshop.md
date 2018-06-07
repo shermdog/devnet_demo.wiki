@@ -50,7 +50,7 @@ CSR1000V CLI (SSH)
 ### Puppet Enterprise Console
 > Highlevel overview of information available in PE console
 
-1. Open Puppet Enterprise Web Console
+1. Open [Puppet Enterprise Web Console](https://10.10.20.20)
 2. Navigate to `puppet` node and view Facts
 3. View reports of `puppet` node
 
@@ -300,11 +300,15 @@ CSR1000V CLI (SSH)
   ```shell
   [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server
   ```
-13. Use `puppet device --resource` to look for specific **ntp_server** on **csr1kv**
+13. Use `puppet device --resource --to_yaml` to view all **ntp_server** resources as hiera data on **csr1kv**
+  ```shell
+  [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server --to_yaml
+  ```
+14. Use `puppet device --resource` to look for specific **ntp_server** on **csr1kv**
   ```shell
   [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server time.nist.gov
   ```
-14. Use `puppet device --resource` to look for non-existent **ntp_server**  on **csr1kv**
+15. Use `puppet device --resource` to look for non-existent **ntp_server**  on **csr1kv**
   ```shell
   [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server time.puppet.com
   ```

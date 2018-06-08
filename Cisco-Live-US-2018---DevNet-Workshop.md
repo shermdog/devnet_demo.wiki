@@ -386,29 +386,52 @@ CSR1000V CLI (SSH)
     Job completed. 1/1 nodes succeeded.
     ```
 
-### Corrective Change
+### Corrective Change and No-Op
 ##### Time permitting
+> Corrective vs intentional change
+> An introduction to No-Op
+
 1. Open CSR1000v CLI
 2. Enter configuration mode
   ```shell
   csr1000v# conf t
   ```
-3. Modify banner motd
+3. Modify **banner motd**
   ```shell
   csr1000v(config)# banner motd % changed via cli %
   csr1000v(config)# end
   ```
 4. Open Puppet Enterprise shell
-5. Execute `puppet device -v` to trigger corrective change
+5. Execute `puppet device -v --noop` to trigger corrective change report
+  ```shell
+  [root@puppet ~]# puppet device -v --noop
+  ```
+6. Use `puppet device --resource` to confirm **banner** did not change on **csr1kv**
+  ```shell
+  [root@puppet ~]# puppet device -v --target csr1kv --resource banner
+  ```
+7. Open Puppet Enterprise Web Console
+8. Navigate to `Inspect/Overview`
+9. Note **corrective change** and **No-op** status of **csr1kv**
+10. Select **Events** of **csr1kv** node  
+  ![noop_corr_change_csr1kv](images/noop_corr_change_csr1kv.png)
+11. Select `Corrective no-op change` event of `Banner[default]`  
+  ![noop_event_corr_change](images/noop_event_corr_change.png)
+> Note the change information
+12. Open Puppet Enterprise shell
+13. Execute `puppet device -v` to trigger corrective change
   ```shell
   [root@puppet ~]# puppet device -v
   ```
-6. Open Puppet Enterprise Web Console
-7. Navigate to `Inspect/Overview`
-8. Note **corrective change** status of **csr1kv**
-9. Select **Events** of **csr1kv** node  
+14. Use `puppet device --resource` to confirm **banner** updated on **csr1kv**
+  ```shell
+  [root@puppet ~]# puppet device -v --target csr1kv --resource banner
+  ```
+15. Open Puppet Enterprise Web Console
+16. Note **corrective change** status of **csr1kv**
+17. Select **Events** of **csr1kv** node  
   ![corr_change_csr1kv](images/corr_change_csr1kv.png)
-10. Select `Corrective change` event of `Banner[default]`  
+18. Select `Corrective change` event of `Banner[default]`  
   ![event_corr_change](images/event_corr_change.png)
 ___
 ### Bootstrapping

@@ -193,7 +193,7 @@ CSR1000V CLI (SSH)
 4. Open CSR1000v CLI
 5. Verify **DNS settings**
   ```shell
-  csr1000v#sh run | inc (name-server|domain)
+  csr1000v# sh run | inc (name-server|domain)
   ```
 6. Open Puppet Enterprise shell
 7. Use `puppet device --resource` to query current state of **network_dns** on **csr1kv**
@@ -386,6 +386,30 @@ CSR1000V CLI (SSH)
     Job completed. 1/1 nodes succeeded.
     ```
 
+### Corrective Change
+##### Time permitting
+1. Open CSR1000v CLI
+2. Enter configuration mode
+  ```shell
+  csr1000v# conf t
+  ```
+3. Modify banner motd
+  ```shell
+  csr1000v(config)# banner motd % changed via cli %
+  csr1000v(config)# end
+  ```
+4. Open Puppet Enterprise shell
+5. Execute `puppet device -v` to trigger corrective change
+  ```shell
+  [root@puppet ~]# puppet device -v
+  ```
+6. Open Puppet Enterprise Web Console
+7. Navigate to `Inspect/Overview`
+8. Note **corrective change** status of **csr1kv**
+9. Select **Events** of **csr1kv** node  
+  ![corr_change_csr1kv](images/corr_change_csr1kv.png)
+10. Select `Corrective change` event of `Banner[default]`  
+  ![event_corr_change](images/event_corr_change.png)
 ___
 ### Bootstrapping
 This information is **only** for additional participants (or those who would like to go through this workshop on their own time).

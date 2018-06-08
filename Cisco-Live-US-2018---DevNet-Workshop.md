@@ -218,19 +218,22 @@ CSR1000V CLI (SSH)
   ![class_add_rules](images/class_add_rules.png)
 8. Create rule to match `operatingsystem = cisco_ios` and select `Add rule`  
   ![class_rule_os](images/class_rule_os.png)
-9. Select `Configuration` tab
-10. Enter class `devnet_demo::motd` and select `Add class`
-11. Review parameters in class - they should match what was viewed in motd.pp  
+9. Select `Matching nodes` tab
+10. Verify **csr1kv** is matched  
+  ![class_match](images/class_match.png)  
+11. Select `Configuration` tab
+12. Enter class `devnet_demo::motd` and select `Add class`
+13. Review parameters in class - they should match what was viewed in motd.pp  
   ![class_params_list](images/class_params_list.png)
-12. Ensure there are '2' changes to commit, and press `Commit 2 changes`  
+14. Ensure there are '2' changes to commit, and press `Commit 2 changes`  
   ![commit_2](images/commit_2.png)
-13. Open Puppet Enterprise shell
-14. Execute `puppet device -v` to update **banner** on **csr1kv** device
+15. Open Puppet Enterprise shell
+16. Execute `puppet device -v` to update **banner** on **csr1kv** device
   ```shell
   [root@puppet ~]# puppet device -v
   ```
   > Talk about how that demo class modified banner - motd
-15. Use `puppet device --resource` to confirm **banner** on **csr1kv**
+17. Use `puppet device --resource` to confirm **banner** on **csr1kv**
   ```shell
   [root@puppet ~]# puppet device -v --target csr1kv --resource banner
   ```

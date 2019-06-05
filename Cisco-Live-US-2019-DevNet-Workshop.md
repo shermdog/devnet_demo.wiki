@@ -37,15 +37,15 @@ Puppet Enterprise Web Console
   * Username: **admin**
   * Password: **puppet123**
 
-  Puppet Enterprise Shell (SSH)
-    * IP: **10.10.20.20**
-    * Username: **root**
-    * Password: **cisco123**
+Puppet Enterprise Shell (SSH)
+  * IP: **10.10.20.20**
+  * Username: **root**
+  * Password: **cisco123**
 
-  CSR1000V CLI (SSH)
-    * IP: **10.10.20.48**
-    * Username: **cisco**
-    * Password: **cisco_1234!**
+CSR1000V CLI (SSH)
+  * IP: **10.10.20.48**
+  * Username: **cisco**
+  * Password: **cisco_1234!**
 
 ### Resources in Puppet
 > Explain how Puppet abstracts configuration into declarative Resources  
@@ -263,7 +263,7 @@ Puppet Enterprise Web Console
 4. Select **Events** of **csr1kv** node  
   ![int_change_csr1kv](images/int_change_csr1kv.png)
 5. Select `Intentional change` event of `Ntp_server[132.163.97.4]`  
-  ![event_int_change](images/event_int_change.png)
+  ![event_int_change](images/event_int_change_19.png)
 > Discuss how this information aids in troubleshooting  
 > Discuss how source control of Puppet Code enhances change management 
 6. Return to `Inspect/Overview`
@@ -303,6 +303,48 @@ Puppet Enterprise Web Console
 ##### Time permitting
 > Discuss when Purge is used
 
+1. Open CSR1000v CLI
+2. Enter configuration mode
+  ```shell
+  csr1000v# conf t
+  ```
+3. Add an additional **ntp server** (use an IP - the lab doesn't have DNS)
+  ```shell
+  csr1000v(config)# ntp server 1.1.1.1
+  csr1000v(config)# end
+  ```
+4. Open Puppet Enterprise shell
+5. Execute `puppet device -v`
+  ```shell
+  [root@puppet ~]# puppet device -v
+  ```
+  > Notice how no changes were made
+6. Use `puppet device --resource` to view all **ntp_server** resources on **csr1kv**
+  ```shell
+  [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server
+  ```
+  > Note that puppet reports the new ntp server - despite the fact puppet did not create it
+7. Open Puppet Enterprise Web Console
+8. Navigate to `Configure/Classification`
+9. Select `demo` group
+10. Navigate to `Configuration` tab
+11. Select `purge` parameter of **devnet_demo::ntp** class
+12. Set value to `true` and click `Add parameter`
+13. Commit the change
+  ![modify_class](images/modify_class_purge.png)  
+14. Open Puppet Enterprise shell  
+15. Execute `puppet device -v` to purge (delete) any unmanaged **ntp_server** resources on **csr1kv** device
+  ```shell
+  [root@puppet ~]# puppet device -v
+  ```
+16. Use `puppet device --resource` to confirm **ntp_server** is no longer present on **csr1kv**
+  ```shell
+  [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server
+  ```
+17. Use `puppet device --resource` to confirm **ntp_server** is no longer present on **csr1kv**
+  ```shell
+  [root@puppet ~]# puppet device -v --target csr1kv --resource ntp_server 1.1.1.1
+  ```
 ___
 ### Bootstrapping
 This information is **only** for additional participants (or those who would like to go through this workshop on their own time).

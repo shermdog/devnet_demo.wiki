@@ -164,7 +164,7 @@ CSR1000V CLI (SSH)
 > Any issues or any questions before we move on?
 
 ### Corrective Change and No-Op
-> Corrective vs intentional change
+> Corrective vs intentional change  
 > An introduction to No-Op
 
 1. Open CSR1000v CLI
